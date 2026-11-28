@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/halfwave50/VIctory-macOS-halfwave50.git",
+  "commit": "0351832aa7261733676bac721b9c564214d4b01b",
+  "cargo_lock_sha256": "7d109cc4ea9313140234c895fa5382f85d3019e1fc0b9a613d0c380e481f6702",
+  "play_script_sha256": "5c602e0e28f483e11b74ef45be9927acbaaaab307f93c85fae4084b356c518af",
+  "rust": "1.98.1",
+  "target": "x86_64-pc-windows-gnullvm",
+  "llvm_mingw": "20261117-ucrt",
+  "crossover": "26.3.0",
+  "wine_patch_sha256": "2695d9099cbd909e534005d3702bd84d7da3d03146885718622e22d51c1e8309",
+  "d3dmetal": "4.0b3"
+}
