@@ -1,22 +1,17 @@
-<!-- Explain the MacBox problem and resulting behavior. Link related MacBox and upstream XCL issues/PRs. -->
+Describe the concrete problem and resulting behavior.
 
 **What is in it**
 -
 
 **Tested**
-- Apple chip and RAM, macOS, CrossOver, graphics backend, Rust version, build profile:
-- Exact `scripts/macos.sh` commands and measured passed / failed / ignored / skipped counts:
-- CI is a cross-build only; name any runtime or GPU tests run separately.
-
-**Regression run**
-<!-- Runtime changes: compare the same synthetic test or owned title on the base and head.
-     Name exact commits, commands, duration and results. Preserve failures and skips; say which
-     are pre-existing and which changed. Do not invent smoke blocks or count skipped tests as coverage. -->
-- Base:
-- Head:
+- Exact commands and actual counts/results. For runtime tests, include the engine
+  commit, hardware, macOS, Wine, D3DMetal, Rust and launch configuration.
 
 **Not tested**
-- Windows regression, other Macs, retail gameplay, or other relevant gaps:
+- State unavailable coverage and skips. Wrapper tests do not establish gameplay.
+
+**Provenance**
+- Source revision and license for imported material, or no imports.
 
 **AI use**
-- none / tool and model, and what it did
+- Tool, exact model and work performed, or none.

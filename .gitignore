@@ -1,8 +1,12 @@
-/target
-
-# Game data never goes into the repository (CONTRIBUTING.md, "Licence and provenance"): game
-# packages and archives, console executables and libraries, video, audio banks, textures, dumps.
-# XCL's own synthetic test data lives in tests/data/ and is listed explicitly below.
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+/target/
+/runtime/
+/state/
+/config.json
+*.log
 *.rpf
 *.xvd
 *.xvc
@@ -23,23 +27,17 @@
 *.bnk
 *.exe
 *.dll
+*.dylib
 *.pdb
-*.sys
 *.dmp
 *.mdmp
 *.iso
+*.dmg
 *.pkg
 *.xsp
 *.cab
+*.rcc
 MicrosoftGame.config
 appxmanifest.xml
 resources.pri
-!tests/data/testgame/MicrosoftGame.config
-
-# XCL's run output (logs, reports, frame dumps, shader dumps)
-*.log
-report.json
-frame_*.bmp
-
-# Python bytecode of the scripts
-__pycache__/
+bcpack-tables.bin

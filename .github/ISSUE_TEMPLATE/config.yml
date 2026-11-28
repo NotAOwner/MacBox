@@ -1,5 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: MacBox GPU test results
-    url: https://github.com/AyhanSh/MacBox/issues/new
-    about: Include your Mac, macOS and CrossOver versions, exact commands, and all failures and skips.
