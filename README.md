@@ -1,24 +1,40 @@
-# MacBox
+<p align="center">
+  <img src="assets/macbox-logo.png" alt="MacBox logo" width="240">
+</p>
 
-MacBox launches the **Halfwave** compatibility runtime on Apple Silicon Macs.
-It provides setup, dependency checks, persistent state and a small command-line
-interface around an unchanged, pinned copy of Halfwave.
+<h1 align="center">MacBox</h1>
 
-The runtime is [Halfwave / VIctory-macOS](https://github.com/halfwave50/VIctory-macOS-halfwave50)
-at commit [`0351832aa7261733676bac721b9c564214d4b01b`](https://github.com/halfwave50/VIctory-macOS-halfwave50/commit/0351832aa7261733676bac721b9c564214d4b01b).
-MacBox does not contain that engine's source, game files or redistributable runtime
-bundles. Setup obtains the pinned engine separately on your Mac.
+MacBox brings setup, runtime checks and game launching to Apple Silicon Macs.
+It keeps the compatibility engine, dependencies, saves and caches in a persistent
+location outside the launcher checkout. The engine uses an unchanged, pinned
+revision, obtained separately during setup. See [sources and licenses](THIRD_PARTY.md)
+for its origin and component terms.
+
+![Project progress: 75%, a maintainer estimate](assets/progress.svg)
+
+**Project progress: 75%** — maintainer estimate.
 
 **Experimental software.** A successful build or launch does not establish playable
 speed or reliable gameplay. See [validation](docs/validation.md) for the commands
 actually run, their results and their limits. Performance reports from other Macs
 are not measurements of your machine.
 
+## The launcher
+
+![Preview of actual MacBox command-line help output](assets/screenshots/macbox-help.jpg)
+
+MacBox command help — actual CLI output, typeset for readability.
+
+![Preview of actual MacBox runtime health-check output](assets/screenshots/macbox-doctor.jpg)
+
+Runtime health check — actual CLI output; home directory shortened to `$HOME`.
+This checks local source and runtime files; it does not test gameplay.
+
 ## Requirements
 
 - An Apple Silicon Mac with Rosetta 2.
 - Python 3.9 or later, Git, Rust/rustup and Apple's command-line tools.
-- A prepared CrossOver Wine 26.3 build with Halfwave's patches and D3DMetal
+- A prepared CrossOver Wine 26.3 build with the required patches and D3DMetal
   4.0 beta 3, obtained under their applicable terms.
 - LLVM-MinGW 20261117 and DXC, supplied locally during setup.
 - Your own game files, outside this repository.
@@ -31,13 +47,12 @@ for the actual results.
 
 ## Set up
 
-The successor lives on `codex/macbox-successor`; `main` still contains the earlier
-XCL implementation. Clone this branch, install Rust **1.98.1** and its Windows
-target, then supply the prepared dependency directories and your game folder.
-Setup does not install Rust or its target automatically.
+Clone MacBox, install Rust **1.98.1** and its Windows target, then supply the prepared
+dependency directories and your game folder. Setup does not install Rust or its
+target automatically.
 
 ```sh
-git clone --branch codex/macbox-successor https://github.com/aykhanium/MacBox.git
+git clone https://github.com/aykhanium/MacBox.git
 cd MacBox
 rustup toolchain install 1.98.1 --profile minimal
 rustup target add --toolchain 1.98.1 x86_64-pc-windows-gnullvm
@@ -50,8 +65,8 @@ rustup target add --toolchain 1.98.1 x86_64-pc-windows-gnullvm
 ./macbox build
 ```
 
-To import existing Halfwave state on the first setup, also supply
-`--state-from "/path/to/your/Halfwave-state"`. That directory must contain
+To import existing runtime state on the first setup, also supply
+`--state-from "/path/to/your/runtime-state"`. That directory must contain
 `cache`, `data` and `wineprefix` folders; it is not necessarily the source checkout.
 Close all Wine/game sessions first. Existing destination state is not replaced.
 Keep the original installation until you have checked the imported state.
@@ -62,10 +77,9 @@ Setup keeps its engine checkout, dependencies and state under
 the repository. Configuration is stored there in `config.json`; copied dependencies
 live in `runtime`. Moving or updating the launcher does not replace your saves.
 
-MacBox's setup is its own dependency-staging command. It does not mean running
-Halfwave's full `setup.sh`, which installs tools and builds Wine. Supply a prepared
-Wine build with the required patches; an arbitrary Wine or CrossOver installation
-is not an equivalent replacement.
+Setup stages prepared dependencies; it does not install tools or build Wine.
+Supply the patched Wine build identified in [THIRD_PARTY.md](THIRD_PARTY.md);
+an arbitrary Wine or CrossOver installation is not an equivalent replacement.
 
 ## Play
 
@@ -96,13 +110,12 @@ The engine's own command-line interface is available through:
 ./macbox engine config
 ```
 
-The separator passes option flags to Halfwave instead of the MacBox parser.
-`run` and `engine` use Halfwave's launch scripts, which check/build the release
+The separator passes option flags to the engine instead of the MacBox parser.
+`run` and `engine` use the engine's launch scripts, which check/build the release
 executable before starting Wine, even for an engine help or version command.
 
-Run `./macbox --help` or a command's `--help` for its options. The source revision
-is fixed deliberately: updating the launcher does not mean following Halfwave's
-moving branch automatically.
+Run `./macbox --help` or a command's `--help` for its options. The engine revision
+is pinned in `engine.lock.json`; setup does not follow a moving upstream branch.
 
 ## Check the launcher and engine
 
@@ -127,17 +140,16 @@ Wine, GPU tests or a game, and does not publish runtime bundles.
 
 ## Project history and attribution
 
-The earlier MacBox implementation used XCL. Its history remains available through
+The earlier MacBox implementation remains available through
 commit [`1c3082b56d1aa2199105dfe37ae50f520639d34c`](https://github.com/aykhanium/MacBox/commit/1c3082b56d1aa2199105dfe37ae50f520639d34c)
-under its original licenses. This branch removes the earlier implementation from
-the working tree and adds the successor. It does not relicense historical files
-or carry the earlier runtime modifications into Halfwave.
-Old `xcl` commands and XCL-specific environment variables are not the new interface.
+under its original licenses. The current implementation replaces those files in
+the working tree; it does not relicense history or incorporate the earlier runtime
+modifications into the external engine.
 
-The new MacBox wrapper is **GPL-3.0-or-later**. Halfwave retains its own notices,
-credits and license. Its asset policy excludes `bcpack-tables.bin` from the
-repository license; referring to the upstream checkout does not resolve the
-separate table-rights question. See [THIRD_PARTY.md](THIRD_PARTY.md).
+The MacBox launcher is **GPL-3.0-or-later**; see [LICENSE](LICENSE).
+External components retain their own notices, credits and terms, including the
+engine's table-data exception. See [THIRD_PARTY.md](THIRD_PARTY.md) for provenance
+and licensing details. Game files and runtime bundles are not included.
 
 MacBox is independent of the game publisher, Microsoft, Apple and CodeWeavers.
 It grants no rights to game files or proprietary runtime components.

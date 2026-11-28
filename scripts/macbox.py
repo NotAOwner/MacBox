@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""MacBox's local setup and launch adapter for the pinned, unmodified Halfwave."""
+"""MacBox's local setup and launch commands for the pinned runtime."""
 import argparse
 import codecs
 from contextlib import contextmanager
@@ -178,16 +178,16 @@ def run_logged(argv, engine, env, state, label, lock):
 
 
 def parser():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(prog="macbox", description=__doc__)
     cli.add_argument("--home", type=Path, default=Path(os.environ.get("MACBOX_HOME", DEFAULT_HOME)))
-    cli.add_argument("--version", action="version", version="MacBox Halfwave 0.1")
+    cli.add_argument("--version", action="version", version="MacBox 0.1")
     sub = cli.add_subparsers(dest="command", required=True)
     setup = sub.add_parser("setup", help="Fetch pinned source and import a compatible local runtime")
     for name in ("wine", "toolchain", "dxc", "game", "state-from"):
         setup.add_argument("--" + name, type=Path)
     sub.add_parser("doctor", help="Check installation without building or launching")
     sub.add_parser("build", help="Build the pinned Windows release with D3DMetal's helper")
-    run = sub.add_parser("run", help="Launch with the same Halfwave profile")
+    run = sub.add_parser("run", help="Launch with the measured MacBox profile")
     run.add_argument("--dry-run", action="store_true")
     run.add_argument("game", nargs="?", type=Path)
     run.add_argument("args", nargs=argparse.REMAINDER)
@@ -195,8 +195,8 @@ def parser():
     engine.add_argument("args", nargs=argparse.REMAINDER)
     test = sub.add_parser("test", help="Test MacBox's wrapper; optionally run the engine's suites")
     kind = test.add_mutually_exclusive_group()
-    kind.add_argument("--engine", action="store_true", help="Native Halfwave Rust workspace tests")
-    kind.add_argument("--wine", action="store_true", help="Halfwave Windows/GPU suite under Wine")
+    kind.add_argument("--engine", action="store_true", help="Native runtime Rust workspace tests")
+    kind.add_argument("--wine", action="store_true", help="Windows/GPU runtime suite under Wine")
     return cli
 
 
